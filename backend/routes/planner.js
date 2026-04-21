@@ -1,0 +1,14 @@
+'use strict';
+const router = require('express').Router();
+const auth   = require('../middleware/auth');
+const { aiLimiter } = require('../middleware/rateLimiter');
+const c = require('../controllers/plannerController');
+router.use(auth);
+router.post('/generate',         aiLimiter, c.generate);
+router.get('/active',            c.getActive);
+router.get('/all',               c.getAll);
+router.get('/day/:dayId',        c.getDay);
+router.post('/day/:dayId/complete-step', c.completeStep);
+router.post('/:planId/regenerate', aiLimiter, c.regenerate);
+router.delete('/:planId',        c.archivePlan);
+module.exports = router;

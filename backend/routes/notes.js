@@ -1,0 +1,10 @@
+'use strict';
+const router = require('express').Router();
+const auth   = require('../middleware/auth');
+const { aiLimiter } = require('../middleware/rateLimiter');
+const c = require('../controllers/notesController');
+router.use(auth);
+router.get('/',                   c.getAll);
+router.get('/day/:dayId',         c.getByDay);
+router.post('/generate/:dayId',   aiLimiter, c.generate);
+module.exports = router;

@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "PowerShell(Get-Service *)",
+      "Bash(timeout 10 node server.js)",
+      "Bash(timeout 12 node server.js)",
+      "Bash(node server.js)",
+      "Bash(curl -s http://localhost:5000/api/health)",
+      "Bash(curl -s http://localhost:5000/api/auth/me -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywibmFtZSI6IlRlc3QgVXNlciIsImVtYWlsIjoidGVzdEBleGFtcGxlLmNvbSIsInJvbGUiOiJzdHVkZW50IiwiaWF0IjoxNzc2NjU5NjkwLCJleHAiOjE3NzcyNjQ0OTB9.RWd5YH5esrRQKx5w6WqkYX7b-mp_o2FtHSvBvITqGPw')",
+      "Bash(curl -s http://localhost:5000/api/dashboard -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywibmFtZSI6IlRlc3QgVXNlciIsImVtYWlsIjoidGVzdEBleGFtcGxlLmNvbSIsInJvbGUiOiJzdHVkZW50IiwiaWF0IjoxNzc2NjU5NjkwLCJleHAiOjE3NzcyNjQ0OTB9.RWd5YH5esrRQKx5w6WqkYX7b-mp_o2FtHSvBvITqGPw')",
+      "Bash(curl -s http://localhost:5000/api/analytics -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywibmFtZSI6IlRlc3QgVXNlciIsImVtYWlsIjoidGVzdEBleGFtcGxlLmNvbSIsInJvbGUiOiJzdHVkZW50IiwiaWF0IjoxNzc2NjU5NjkwLCJleHAiOjE3NzcyNjQ0OTB9.RWd5YH5esrRQKx5w6WqkYX7b-mp_o2FtHSvBvITqGPw')",
+      "Bash(pkill -f \"node server.js\")",
+      "Bash(taskkill /F /IM node.exe)",
+      "PowerShell(Stop-Process *)"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+'use strict';
+const router = require('express').Router();
+const auth   = require('../middleware/auth');
+const { aiLimiter } = require('../middleware/rateLimiter');
+const c = require('../controllers/quizController');
+router.use(auth);
+router.post('/generate/:dayId',   aiLimiter, c.generate);
+router.post('/submit/:dayId',     c.submit);
+router.get('/result/:dayId',      c.getResult);
+module.exports = router;

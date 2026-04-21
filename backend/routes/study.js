@@ -1,0 +1,11 @@
+'use strict';
+const router = require('express').Router();
+const auth = require('../middleware/auth');
+const c = require('../controllers/studyController');
+router.use(auth);
+router.get('/dashboard', c.getDashboard);
+router.post('/start/:timetableId', c.startSession);
+router.get('/session/:sessionId', c.getSession);
+router.post('/session/:sessionId/video-complete', c.completeVideo);
+router.post('/session/:sessionId/complete-day', c.completeDay);
+module.exports = router;
